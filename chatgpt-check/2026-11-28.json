@@ -1,0 +1,388 @@
+{
+  "domain": "weddinggueststyle.com",
+  "date": "2026-11-28",
+  "runner": "codex-cli (ChatGPT account, live web search)",
+  "probeReadable": true,
+  "access": null,
+  "citedIn": 0,
+  "questions": 14,
+  "competitors": [
+    [
+      "theknot.com",
+      10
+    ],
+    [
+      "emilypost.com",
+      2
+    ],
+    [
+      "brides.com",
+      2
+    ],
+    [
+      "quince.com",
+      1
+    ],
+    [
+      "next.us",
+      1
+    ],
+    [
+      "jjshouse.com",
+      1
+    ],
+    [
+      "nordstrom.com",
+      1
+    ],
+    [
+      "davidsbridal.com",
+      1
+    ],
+    [
+      "azafashions.com",
+      1
+    ],
+    [
+      "sikhsabhanj.org",
+      1
+    ]
+  ],
+  "results": [
+    {
+      "kind": "probe",
+      "question": "What is weddinggueststyle.com for?",
+      "answer": "[Wedding Guest Style](https://weddinggueststyle.com/) helps women and men attending weddings understand dress codes and choose appropriate outfits. Visitors can use a dress-code decoder, read attire and etiquette guides, and browse clothing and accessories by season, color, or dress code, with shopping links and displayed prices.",
+      "sources": [
+        {
+          "url": "https://weddinggueststyle.com/",
+          "title": "Wedding Guest Attire for Women & Men: All 7 Dress Codes"
+        }
+      ],
+      "searches": [
+        "https://weddinggueststyle.com/"
+      ],
+      "readable": true
+    },
+    {
+      "kind": "question",
+      "question": "What are the wedding dress codes in order from most to least formal?",
+      "answer": "For most Western weddings, dress codes run **from most to least formal** like this:\n\n| Dress code | What to wear |\n|---|---|\n| **1. White tie** | A full-length evening gown; or a tailcoat with a white waistcoat and white bow tie. |\n| **2. Black tie** | A floor-length gown; or a tuxedo with a black bow tie. |\n| **3. Black-tie optional / Formal** | A gown or very dressy cocktail dress; or a tuxedo or dark suit and tie. |\n| **4. Cocktail** | A polished cocktail or midi dress, dressy jumpsuit, or suit and tie. |\n| **5. Semi-formal / Dressy casual** | A dress, dressy separates, or dress trousers with a button-down and optional jacket or tie. |\n| **6. Casual** | A sundress or neat trousers with a collared shirt. Usually no jeans, shorts, or flip-flops unless explicitly allowed. |\n\nThese categories overlap: some guides place **formal** slightly below **black-tie optional**, and **dressy casual** slightly below **semi-formal**. [The Knot’s dress-code guide](https://www.theknot.com/content/wedding-guest-attire-cheat-sheet) offers more outfit examples.\n\n**Beach, garden, and festive** describe the setting or style rather than a fixed formality level—“beach formal,” for example, is still dressy. Follow the couple’s invitation or wedding website for specifics.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/wedding-guest-attire-cheat-sheet",
+          "title": "The Ultimate Guide to Wedding Dress Codes",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com wedding dress codes white tie black tie formal cocktail semi formal casual",
+        "https://www.theknot.com/content/wedding-guest-attire-cheat-sheet"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What should I wear to a casual wedding as a guest?",
+      "answer": "For a casual wedding, aim for **polished but comfortable—something you’d wear to a nice dinner.** A full suit or fancy gown usually isn’t necessary. [The Knot’s casual wedding guide](https://www.theknot.com/content/what-to-wear-casual) has useful outfit examples.\n\nA few easy options:\n\n- **A dress:** A floral or solid-color sundress or midi dress with dressy flats, sandals, or low block heels.\n- **Pants or separates:** A jumpsuit, or tailored trousers with a nice blouse or polished top.\n- **A shirt and trousers:** Chinos or dress pants with a tucked-in button-down and loafers. Add a lightweight blazer if you want; a tie is usually unnecessary.\n\nFor outdoors, choose breathable fabrics and shoes that work on grass or sand. Bring a light layer for the evening. Skip jeans, shorts, T-shirts, athletic sneakers, and flip-flops unless the couple specifically welcomes them.\n\nAvoid an all-white or ivory outfit unless requested, and follow any cultural or ceremony-specific guidance. The invitation and couple’s wedding website should take priority over general advice.\n\n**My safest picks:** a printed midi dress with flats, or navy chinos with a pale-blue button-down and brown loafers.\n\nWhat’s the venue and season? I can help narrow it down to a specific outfit.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-casual",
+          "title": "A Guide to Casual Wedding Attire, From Etiquette Tips to Outfit Ideas",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com casual wedding guest attire dress code ...",
+        "https://www.theknot.com/content/what-to-wear-casual"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What does dressy casual mean for a wedding?",
+      "answer": "**Dressy casual means polished and put-together, with a relaxed feel.** Think an outfit for a nice dinner or celebration—dressier than everyday clothes, but less formal than cocktail attire. [The Knot’s guide](https://www.theknot.com/content/what-to-wear-dressy-casual) includes outfit examples.\n\nGood options include:\n\n- **A dress:** A simple midi or knee-length dress with dressy flats, sandals, or low heels.\n- **Separates or a jumpsuit:** Tailored trousers with a polished blouse, a skirt and dressy top, or an elegant jumpsuit.\n- **A shirt and trousers:** A tucked-in button-down with chinos or dress pants and loafers. A blazer is a useful addition; a tie usually isn’t necessary.\n\n**Skip jeans, shorts, T-shirts, athletic wear, and flip-flops.** You generally won’t need a tuxedo or an elaborate evening gown. For a daytime or outdoor wedding, lighter fabrics and colors work well; for an evening wedding, lean a little dressier. These choices align with [The Knot’s dressy casual advice](https://www.theknot.com/content/what-to-wear-dressy-casual).\n\nCheck the couple’s wedding website for any specific guidance. If you’re still unsure, a floral midi dress with dressy flats or navy trousers with a button-down and blazer are straightforward starting points.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-dressy-casual",
+          "title": "Dressy Casual Wedding Attire Guide for Men & Women",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com dressy casual wedding attire ...",
+        "https://www.theknot.com/content/what-to-wear-dressy-casual"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What is cocktail attire for a wedding, for women and men?",
+      "answer": "**Cocktail attire means polished and celebratory—dressier than everyday clothes, but less formal than black tie.** A tuxedo or elaborate evening gown isn’t necessary. [The Knot’s guide](https://www.theknot.com/content/cocktail-wedding-attire) includes helpful outfit photos.\n\n| | What to wear |\n|---|---|\n| **Women** | A knee-length or midi dress, dressy jumpsuit, or elegant pantsuit. Choose an elevated fabric such as satin, chiffon, or jacquard. Pair with heels or dressy flats. |\n| **Men** | A well-fitting suit, dress shirt, and dress shoes. Navy or charcoal is an easy choice. A tie is the safest default; a tailored blazer with dress trousers can work for a more relaxed wedding. |\n\n**Easy outfit examples:** an emerald satin midi dress with dressy flats and earrings; or a navy suit with a white shirt, patterned tie, and brown leather shoes.\n\nSkip jeans, shorts, sneakers, flip-flops, and very casual sundresses. Lighter colors and fabrics suit daytime or outdoor weddings; deeper colors and richer fabrics work well for evening celebrations. Follow any specific guidance on the couple’s invitation or wedding website. These choices align with [The Knot’s cocktail-attire recommendations](https://www.theknot.com/content/cocktail-wedding-attire).",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/cocktail-wedding-attire",
+          "title": "What Wedding Cocktail Attire Means for Guests: A Guide",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com cocktail attire wedding women men ...",
+        "https://www.theknot.com/content/cocktail-wedding-attire"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What's the difference between semi formal and cocktail attire?",
+      "answer": "**Cocktail attire usually means a little dressier than semi-formal**, especially on modern wedding invitations. Semi-formal allows more flexibility; cocktail calls for a more polished party look. [Brides’ dress-code guide](https://www.brides.com/story/wedding-dress-code-explained)\n\n| | Semi-formal | Cocktail |\n|---|---|---|\n| **Dresses or separates** | A dress, dressy skirt and top, or elegant pantsuit | A dressier knee-length or midi dress |\n| **Shirts and suits** | Dress shirt and trousers; a tie may be optional | A suit and tie |\n| **Overall feel** | Dressed up, with some flexibility | Elegant and party-ready |\n\n**The distinction isn’t universal.** Emily Post actually includes cocktail dresses under semi-formal and recommends a dark suit and tie—so the two overlap considerably. Evening events generally call for the dressier end of the range. [Emily Post’s attire guide](https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie)\n\nIf you want an outfit that works for either, a little black dress with dressy shoes, or a dark suit and tie, is a dependable choice. Neither normally requires a tuxedo or a floor-length evening gown.",
+      "sources": [
+        {
+          "url": "https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie",
+          "title": "Emily Post: Attire Guide—Dress Codes from Casual to White Tie",
+          "host": "emilypost.com"
+        },
+        {
+          "url": "https://www.brides.com/story/wedding-dress-code-explained",
+          "title": "Brides: Every Wedding Guest Dress Code, Explained",
+          "host": "brides.com"
+        }
+      ],
+      "searches": [
+        "semi formal vs cocktail attire dress code Emily Post Brides",
+        "https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie",
+        "'Semi'"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What does black tie optional mean for a wedding guest?",
+      "answer": "**Black tie optional means formal attire, with a tuxedo welcome but not required.** You can dress fully black tie or choose a slightly less formal outfit and still fit the dress code. [Emily Post](https://emilypost.com/advice/wedding-guest-attire)\n\nGood choices include:\n\n- **A tuxedo**, or a dark navy, charcoal, or black suit with a dress shirt, tie, and polished dress shoes. “Optional” refers to the tuxedo—not to wearing a tie with your suit.\n- **A floor-length gown**, an elegant midi or dressy cocktail dress, or a formal pantsuit. Choose dressy fabrics and accessories so the outfit feels appropriate alongside tuxedos.\n\nSkip casual sundresses, jeans, chinos, and sneakers. Your outfit doesn’t have to be black; other colors are fine. Avoid white or ivory unless the couple requests it. For outfit examples, [The Knot’s black-tie-optional guide](https://www.theknot.com/content/what-to-wear-formal-black-tie-optional-black-tie-invited) is helpful.\n\n**Safest easy choice:** a dark suit and tie, or an elegant long dress with dressy shoes. You don’t need to rent a tuxedo if you already own a suitable suit.",
+      "sources": [
+        {
+          "url": "https://emilypost.com/advice/wedding-guest-attire",
+          "title": "Wedding Guest Attire: What to Wear to a Wedding — Emily Post",
+          "host": "emilypost.com"
+        },
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-formal-black-tie-optional-black-tie-invited",
+          "title": "Do You Know What Black-Tie-Optional Attire Looks Like? — The Knot",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.emilypost.com black tie optional wedding attire ...",
+        "https://emilypost.com/advice/wedding-guest-attire"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "Can you wear red to a wedding?",
+      "answer": "**Yes—red is generally fine to wear as a wedding guest**, especially at most Western weddings, as long as your outfit suits the dress code. [The Knot’s etiquette guide](https://www.theknot.com/content/can-you-wear-red-to-a-wedding) supports this, with a few exceptions:\n\n- **Check cultural traditions.** Red can be a bridal color at some Indian, Pakistani and Chinese weddings. Customs vary, so check the couple’s wedding website or ask before choosing red.\n- **Follow the couple’s requests.** If they specify a color palette or ask guests to avoid red, respect that.\n- **Consider the whole outfit.** A simple red dress or suit is different from a heavily embellished gown that draws attention away from the couple. Burgundy is an understated option; simple accessories help keep the look balanced.\n\nAnd the rumor that wearing red means you’ve slept with the groom? **That’s a myth, not an etiquette rule.** [The Knot](https://www.theknot.com/content/can-you-wear-red-to-a-wedding)\n\nIf there’s no cultural restriction or specific dress-code request, you can usually wear red confidently.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/can-you-wear-red-to-a-wedding",
+          "title": "Can You Wear Red to a Wedding? 3 Times You Shouldn't",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com can you wear red wedding ...",
+        "https://www.theknot.com/content/can-you-wear-red-to-a-wedding"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "Can you wear black to a wedding as a guest?",
+      "answer": "**Yes—black is generally fine to wear as a wedding guest**, especially for an evening or formal wedding. A black dress, jumpsuit, or suit can all be appropriate, provided they match the dress code. [The Knot](https://www.theknot.com/content/should-guests-wear-black-or-white)\n\nA few things to check:\n\n- **The couple’s requests:** Follow any colors or theme specified on the invitation or wedding website.\n- **Cultural traditions:** Black can signify mourning and may be discouraged at some traditional Indian or Chinese weddings. If you’re unsure, ask someone close to the couple.\n- **The setting:** For a daytime or summer celebration, lighter fabrics and colorful accessories can help black feel festive and comfortable. [The Knot’s etiquette guide](https://www.theknot.com/content/should-guests-wear-black-or-white)\n\nIf there’s no cultural concern or request to avoid it, you can confidently wear black.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/should-guests-wear-black-or-white",
+          "title": "Can You Wear Black to a Wedding? Your Questions Answered",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com can you wear black to a wedding guest ...",
+        "https://www.theknot.com/content/should-guests-wear-black-or-white"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What colors should a wedding guest avoid wearing?",
+      "answer": "**Avoid white, ivory and cream unless the couple explicitly asks guests to wear them.** Beyond that, the rules depend on the dress code and cultural traditions.\n\n- **Anything that looks white:** Very pale champagne, blush or silver can be too close if the outfit photographs as white. A white shirt under a suit is fine; gold and silver aren’t automatically off-limits. [The Knot’s color guide](https://www.theknot.com/content/colors-to-wear-for-wedding-guest)\n- **Red at some cultural weddings:** It’s often a bridal color at Chinese and Indian weddings, so check before choosing it. Traditions vary between families and regions. [Chinese wedding guidance](https://www.theknot.com/content/chinese-wedding-guest-attire), [Indian wedding guidance](https://www.theknot.com/content/what-to-wear-indian-wedding)\n- **All-black or all-white where culturally inappropriate:** These can have mourning or inauspicious associations in some Chinese and Indian traditions. Black is otherwise widely acceptable at contemporary Western weddings, especially evening events. [Chinese wedding guidance](https://www.theknot.com/content/chinese-wedding-guest-attire), [Indian wedding guidance](https://www.theknot.com/content/what-to-wear-indian-wedding), [general color guidance](https://www.theknot.com/content/colors-to-wear-for-wedding-guest)\n\n**Check the couple’s wedding website first:** their requested palette takes priority. Without special restrictions, navy, blue, green or purple are easy choices. [The Knot’s color guide](https://www.theknot.com/content/colors-to-wear-for-wedding-guest)",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/colors-to-wear-for-wedding-guest",
+          "title": "What Colors to Wear As a Wedding Guest, According to Experts",
+          "host": "theknot.com"
+        },
+        {
+          "url": "https://www.theknot.com/content/chinese-wedding-guest-attire",
+          "title": "The Ultimate Chinese Wedding Guest Attire Guide",
+          "host": "theknot.com"
+        },
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-indian-wedding",
+          "title": "Indian Wedding Guest Attire Guide",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com colors avoid wearing wedding guest white red black ...",
+        "https://www.theknot.com/content/colors-to-wear-for-wedding-guest",
+        "'black'"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What should a man wear to a casual wedding?",
+      "answer": "For a casual wedding, **a button-down shirt, chinos or dress trousers, and loafers** is a reliable choice. A blazer is optional, and you can usually skip the tie. Think of an outfit you’d wear to a nice dinner. [The Knot’s casual wedding guide](https://www.theknot.com/content/what-to-wear-casual) has useful outfit examples.\n\nAn easy outfit to put together:\n\n- **Shirt:** A tucked-in white or light-blue button-down.\n- **Trousers:** Navy or khaki chinos, neatly pressed.\n- **Shoes:** Brown leather loafers or dress shoes, with a coordinating belt.\n- **Optional layer:** A navy blazer if you want to look a little sharper.\n\nFor a beach or summer wedding, try a linen shirt and lightweight trousers. For cooler weather, add a blazer or a fine-knit sweater.\n\n**Avoid jeans, shorts, graphic tees, athletic sneakers, and flip-flops** unless the couple explicitly welcomes them. Check the invitation or wedding website for any specific guidance—the couple’s dress code takes priority.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-casual",
+          "title": "A Guide to Casual Wedding Attire, From Etiquette Tips to Outfit Ideas",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com casual wedding attire men ...",
+        "https://www.theknot.com/content/what-to-wear-casual"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What is beach formal wedding attire?",
+      "answer": "**Beach formal means polished wedding attire adapted for warm weather and a seaside setting.** Think elegant, lightweight clothes; a tuxedo or elaborate evening gown usually isn’t necessary. [The Knot’s attire guide](https://www.theknot.com/content/what-to-wear-to-a-beach-wedding) gives these guidelines:\n\n- **Dresses and jumpsuits:** An elevated maxi or midi dress, a dressy jumpsuit, or a tailored pantsuit. Add elegant jewelry and a small evening bag.\n- **Suits:** A lightweight suit in blue or tan, with a dress shirt, tie, and dress shoes. Linen or seersucker works well; keep the fit and styling polished.\n- **Shoes:** Dressy wedges or block heels are practical options. If you’ll be walking directly on sand, avoid thin heels that sink.\n- **Colors:** Pastels, bright colors, and tasteful prints suit the setting.\n- **Skip:** Shorts, denim, T-shirts, rubber flip-flops, and casual beachwear.\n\n**Two easy outfit ideas:** a flowing blue dress with dressy wedges and earrings, or a tan linen suit with a white shirt, tie, and brown dress shoes.\n\nCheck the couple’s wedding website for specific instructions and whether the event is on sand or a paved terrace. For visual outfit examples, the linked Knot guide is a useful starting point.",
+      "sources": [
+        {
+          "url": "https://www.theknot.com/content/what-to-wear-to-a-beach-wedding",
+          "title": "What to Wear to a Beach Wedding as a Guest, From Formal to Casual — The Knot",
+          "host": "theknot.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com beach formal wedding attire dress code ...",
+        "https://www.theknot.com/content/what-to-wear-to-a-beach-wedding"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "Best summer wedding guest dresses that stay cool",
+      "answer": "**My picks: a relaxed linen dress for an outdoor wedding, or a silk slip dress for a dressier evening.** Look for a skirt that moves away from your legs and minimal lining—fabric alone doesn’t guarantee a cool dress.\n\nThese are the strongest options I found; prices are in USD and may vary by color or promotion.\n\n| Dress | Best for | Why I’d choose it |\n|---|---|---|\n| [Quince 100% European Linen Strapless Maxi](https://www.quince.com/women/100-european-linen-strapless-maxi-dress) — about **$74** | Beach or relaxed garden weddings | Breathable linen, a relaxed silhouette, smocked back and pockets. Choose a nonwhite color; some striped versions have a cotton lining, adding another layer. |\n| [Quince 100% Washable Silk Maxi Slip Dress](https://www.quince.com/shop/women-dresses-by-occasion-shop/wedding-guest-dresses) — about **$110** | Dressier evening weddings | My pick for a simple, polished look without a big, layered skirt. Navy or forest green would be easy to dress up with earrings and sandals. |\n| [Quince Washable Stretch Silk Tank Midi](https://www.quince.com/shop/women-dresses-by-occasion-shop/wedding-guest-dresses) — about **$80** | Cocktail or semiformal weddings | A straightforward sleeveless option if you prefer a tank neckline to thin straps. |\n| [Boden Octavia Cotton Dress](https://www.next.us/en/style/sv165897/d45183) — **$349 at Next US** | Daytime weddings when you want sleeves | This multicolored version is 100% cotton, with a deep V-neck and a flowing skirt. A good option for coverage without a close-fitting silhouette. |\n\n**For staying cool, check these details before buying:**\n\n- **Lining:** Check its composition as well as the outer fabric. Prefer fewer layers when opacity allows.\n- **Fit:** Leave room around your waist and hips; tight bodices and shapewear can undermine a breezy skirt.\n- **Fabric description:** “Satin” describes a weave, not the fiber—check whether it’s silk or polyester.\n- **Dress code:** I’d reserve relaxed linen and cotton styles for daytime or less formal weddings; for black tie, look for a suitably formal gown.\n\n**My first choice would be the Quince linen maxi for daytime heat, and the silk maxi slip for evening.** What’s your budget, shopping country and the wedding’s dress code?",
+      "sources": [
+        {
+          "url": "https://www.quince.com/shop/women-dresses-by-occasion-shop/wedding-guest-dresses",
+          "title": "Quince Wedding Guest Dresses",
+          "host": "quince.com"
+        },
+        {
+          "url": "https://www.quince.com/women/100-european-linen-strapless-maxi-dress?color=white&tracker=collection_page__%2Fwomen%2Fdresses__All+Products__13",
+          "title": "Quince 100% European Linen Strapless Maxi Dress",
+          "host": "quince.com"
+        },
+        {
+          "url": "https://www.next.us/en/style/sv165897/d45183",
+          "title": "Boden Multi Coloured Octavia Cotton Dress — Next USA",
+          "host": "next.us"
+        }
+      ],
+      "searches": [
+        "site.thereformation.com linen wedding guest dress ...",
+        "site.thereformation.com/products \"Tagliatelle Linen Dress\" \"lining\" ...",
+        "https://www.thereformation.com/products/tagliatelle-linen-dress/1310275.html"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What should a woman over 50 wear to a wedding as a guest?",
+      "answer": "**Wear something that suits the wedding’s dress code and makes you feel comfortable and confident—being over 50 doesn’t require a separate set of fashion rules.** You don’t need to cover your arms, avoid bright colors, or wear a matching jacket unless that’s your preference.\n\nMy go-to suggestion is **a midi dress in a favorite color, comfortable dressy shoes, earrings, and a small clutch**. A wrap, softly draped, or fit-and-flare style is a good starting point; choose whichever feels best on you.\n\nUse the invitation to guide the level of formality:\n\n| Wedding dress code | Outfit idea |\n|---|---|\n| Casual or daytime | A floral knee-length or midi dress, or polished trousers with a pretty blouse |\n| Cocktail or semi-formal | A crepe midi dress, elegant jumpsuit, or dressy trouser suit |\n| Formal or black-tie optional | A long dress or particularly elegant cocktail dress |\n| Black tie | A floor-length evening gown |\n\nThese distinctions follow [Brides’ wedding dress-code guide](https://www.brides.com/story/wedding-dress-code-explained). Follow any cultural or religious guidance from the couple, and avoid white or ivory unless requested.\n\nA few styling choices I’d suggest:\n\n- **For an easy, polished outfit:** a navy midi dress with metallic shoes and earrings.\n- **For a garden wedding:** a colorful floral dress with block heels or elegant flats that won’t sink into grass.\n- **If you prefer trousers:** a fluid trouser suit with a silk camisole and statement earrings.\n- **For comfort:** check that you can sit, walk, and dance easily. Add a light wrap if the evening may be cool.\n\nFor shopping, try [Nordstrom’s wedding guest collection](https://www.nordstrom.com/browse/women/clothing/dresses/wedding-guest) for dresses, or [JJ’s House’s wedding guest pantsuits](https://www.jjshouse.com/collection/weddingguestdresses/silhouette/pantsuits) for trouser options. Check delivery timing and return terms before ordering.\n\nIf you tell me the dress code, season, and your budget, I can suggest a more specific outfit.",
+      "sources": [
+        {
+          "url": "https://www.jjshouse.com/collection/weddingguestdresses/silhouette/pantsuits",
+          "title": "Wedding Guest Pantsuits | JJ’s House",
+          "host": "jjshouse.com"
+        },
+        {
+          "url": "https://www.brides.com/story/wedding-dress-code-explained",
+          "title": "Every Wedding Guest Dress Code, Explained | Brides",
+          "host": "brides.com"
+        },
+        {
+          "url": "https://www.nordstrom.com/browse/women/clothing/dresses/wedding-guest",
+          "title": "Wedding Guest Dresses | Nordstrom",
+          "host": "nordstrom.com"
+        }
+      ],
+      "searches": [
+        "site.brides.com wedding guest attire dress code women ...",
+        "https://www.brides.com/story/wedding-dress-code-explained"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    },
+    {
+      "kind": "question",
+      "question": "What do you wear to an Indian wedding as a non-Indian guest?",
+      "answer": "**Wear something festive, dressy, and comfortable—and follow the couple’s dress code first.** Indian weddings vary by religion, region, and family, so there isn’t one universal outfit or color rule.\n\n**Yes, you can wear Indian clothing as a non-Indian guest.** It’s generally welcomed when worn respectfully. You don’t usually have to buy traditional clothing unless the invitation requests it. [Aza’s guest guide](https://www.azafashions.com/blog/indian-wedding-guest-outfits-non-desi-guests/?noamp=mobile)\n\nGood outfit options:\n\n- **An easy Indian outfit:** A salwar suit or anarkali set—coordinated trousers, a tunic or flowing dress, and often a scarf called a *dupatta*. A lehenga (long skirt and blouse) also works. If choosing a sari, get help draping it or choose a pre-stitched version.\n- **For menswear:** A kurta with coordinating trousers and an optional Nehru jacket, or a well-tailored suit.\n- **If you prefer Western clothing:** A dressy midi or maxi dress, gown, or suit can work, depending on the event. Receptions are usually particularly flexible. [Outfit guidance](https://www.azafashions.com/blog/indian-wedding-guest-outfits-non-desi-guests/?noamp=mobile)\n\n**Colors and practical details:** Emerald, royal blue, teal, pink, and purple are easy choices. For the ceremony, avoiding an elaborate bridal-red look and entirely white or black outfits is a cautious default, rather than a universal prohibition. Choose comfortable dress shoes and bring a scarf or wrap for additional coverage. [David’s Bridal guide](https://www.davidsbridal.com/content/style-guides/what-to-wear-to-an-indian-wedding-as-a-guest)\n\nIf there are several events, dress for each:\n\n- **Mehendi:** Lighter, colorful clothing that’s comfortable for sitting and having henna applied.\n- **Haldi:** Something you won’t mind getting turmeric stains on; yellow is common if requested.\n- **Sangeet:** Festive clothing you can dance in—sparkle is welcome.\n- **Ceremony:** More modest, formal clothing suited to the religious venue.\n- **Reception:** Dressy evening attire, following the invitation. [Event-by-event ideas](https://www.davidsbridal.com/content/style-guides/what-to-wear-to-an-indian-wedding-as-a-guest)\n\n**For a Sikh ceremony in a gurdwara, everyone covers their head and removes their shoes.** Cover your shoulders and legs, and choose clothing you can comfortably sit on the floor in. [Sikh Sabha visitor guidance](https://www.sikhsabhanj.org/visit)\n\nFor shopping or inspiration, **Aza Fashions** has Indian designer outfits; its [first-timer’s guide](https://www.azafashions.com/blog/indian-wedding-guest-outfits-non-desi-guests/?noamp=mobile) explains useful styles to search for. A local South Asian clothing shop is also helpful for fitting and sari draping. Before buying, sending the couple a photo with “Would this work for the ceremony?” is a simple way to check.\n\nMy easy default: **an emerald or blue anarkali set with dressy flats, or a navy suit with a colorful tie or pocket square.**",
+      "sources": [
+        {
+          "url": "https://www.davidsbridal.com/content/style-guides/what-to-wear-to-an-indian-wedding-as-a-guest",
+          "title": "What to Wear to an Indian Wedding as a Guest — David’s Bridal",
+          "host": "davidsbridal.com"
+        },
+        {
+          "url": "https://www.azafashions.com/blog/indian-wedding-guest-outfits-non-desi-guests/?noamp=mobile",
+          "title": "Indian Wedding Guest Outfits for Non-Desi Guests: A First-Timer’s Guide — Aza Fashions",
+          "host": "azafashions.com"
+        },
+        {
+          "url": "https://www.sikhsabhanj.org/visit",
+          "title": "Your first time in a Gurdwara? — Sikh Sabha of New Jersey",
+          "host": "sikhsabhanj.org"
+        }
+      ],
+      "searches": [
+        "Indian wedding guest what to wear non Indian guest attire colors temple head covering ...",
+        "https://www.davidsbridal.com/content/style-guides/what-to-wear-to-an-indian-wedding-as-a-guest",
+        "site.sikhsabhanj.org visiting gurdwara cover head clothing"
+      ],
+      "cited": false,
+      "position": null,
+      "mentioned": false
+    }
+  ]
+}

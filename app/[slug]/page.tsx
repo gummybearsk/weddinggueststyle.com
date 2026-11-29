@@ -6,7 +6,7 @@ import ProductGrid from "@/components/ProductGrid";
 import FAQ from "@/components/FAQ";
 import AuthorByline from "@/components/AuthorByline";
 import ShareButtons from "@/components/ShareButtons";
-import { getAllSlugsIncludingScheduled, getPublishedPageData, isLinkableSlug } from "@/lib/getPages";
+import { getAllSlugs, getPublishedPageData, isLinkableSlug } from "@/lib/getPages";
 import { getLayoutPlan, headingClass, eyebrowText } from "@/lib/layoutVariant";
 import { getFurtherReading } from "@/lib/furtherReading";
 import type { ContentSection, Product } from "@/lib/types";
@@ -30,12 +30,19 @@ import type { PageData } from "@/lib/types";
 // Hourly: product prices must never be shown more than 24 h after Amazon returned them (lib/amazonData.ts).
 export const revalidate = 3600;
 
+// Scheduled pages render on demand once their publishDate arrives.
+export const dynamicParams = true;
+
 interface PageProps {
   params: { slug: string };
 }
 
 export async function generateStaticParams() {
-  return getAllSlugsIncludingScheduled().map((slug) => ({ slug }));
+  // Published slugs only. Pre-rendering a future-dated slug at build time writes a
+  // pinned {"status":404} + noindex into the ISR store, which Googlebot can then get
+  // after the publish date (mybabysleepschedule.com, Nov 2026). dynamicParams=true
+  // renders scheduled pages on demand once their date arrives.
+  return getAllSlugs().map((slug) => ({ slug }));
 }
 
 export async function generateMetadata({ params }: PageProps): Promise<Metadata> {

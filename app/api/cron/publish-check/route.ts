@@ -3,6 +3,7 @@ import { revalidatePath } from "next/cache";
 import { getAllSlugsIncludingScheduled, getPageData } from "@/lib/getPages";
 
 export const dynamic = "force-dynamic";
+export const maxDuration = 60;
 
 const BASE_URL = "https://weddinggueststyle.com";
 
@@ -46,7 +47,17 @@ async function sweep() {
     return d && d <= today && d >= windowStart;
   });
 
-  return { today, revalidated, newlyLive };
+  // Pages that went live in the last 7 days are fetched after revalidating (warmAndCheck).
+  // revalidatePath() only marks a path stale, so without this the first request after the
+  // publish date can still get the pinned 404 + noindex, and on a quiet day that request is
+  // Googlebot's (mybabysleepschedule.com, Nov 2026: "Excluded by noindex").
+  const warmStart = new Date(Date.now() - 7 * 86400_000).toISOString().split("T")[0];
+  const toWarm = getAllSlugsIncludingScheduled().filter((slug) => {
+    const d = getPageData(slug)?.publishDate;
+    return d && d <= today && d >= warmStart;
+  });
+
+  return { today, revalidated, newlyLive, toWarm };
 }
 
 /**
@@ -71,22 +82,23 @@ async function assertSitemap(newlyLive: string[]) {
 }
 
 /**
- * Load each newly-live page and check it really rendered, before telling anyone about it.
- * A 200 alone proves nothing: the site's error screen also returns 200. So the check is the
- * page's own <h1>, no error-screen text, and product links when the page has products.
- * The first request after revalidatePath() regenerates the page, so it is retried.
+ * Load each recently-live page and check it really rendered, before telling anyone about it.
+ * A 200 alone proves nothing: the site's error screen also returns 200. So the check is
+ * 200, no robots noindex, the page's own <h1>, no error-screen text, and product links when
+ * the page has products. The first request after revalidatePath() regenerates the page, so
+ * it is retried (4 tries). Pages are checked in parallel to stay inside maxDuration.
  * Browser-level rendering is checked separately by .github/workflows/deploy-check.yml.
  */
 async function warmAndCheck(slugs: string[]) {
-  const failed: { slug: string; reason: string }[] = [];
-  for (const slug of slugs) {
+  const results = await Promise.all(slugs.map(async (slug) => {
     const expectProducts = (getPageData(slug)?.products?.length ?? 0) >= 5;
     let reason = "not checked";
-    for (let attempt = 0; attempt < 3; attempt++) {
+    for (let attempt = 0; attempt < 4; attempt++) {
       try {
         const res = await fetch(`${BASE_URL}/${slug}`, { cache: "no-store" });
         const html = await res.text();
         if (res.status !== 200) reason = `HTTP ${res.status}`;
+        else if (/<meta[^>]+name="robots"[^>]+noindex/i.test(html)) reason = "noindex";
         else if (!/<h1[\s>]/.test(html)) reason = "no <h1>";
         else if (/page did not load/i.test(html)) reason = "error screen";
         else if (expectProducts && !/href="https:\/\/www\.amazon\.com\/dp\//.test(html)) reason = "no product links";
@@ -94,11 +106,11 @@ async function warmAndCheck(slugs: string[]) {
       } catch (e) {
         reason = (e as Error).message;
       }
-      await new Promise((r) => setTimeout(r, 3000));
+      if (attempt < 3) await new Promise((r) => setTimeout(r, 3000));
     }
-    if (reason) failed.push({ slug, reason });
-  }
-  return failed;
+    return { slug, reason };
+  }));
+  return results.filter((r) => r.reason);
 }
 
 async function notifyIndexNow(slugs: string[]) {
@@ -118,16 +130,16 @@ async function notifyIndexNow(slugs: string[]) {
 }
 
 export async function GET() {
-  const { today, revalidated, newlyLive } = await sweep();
+  const { today, revalidated, newlyLive, toWarm } = await sweep();
+  const warmFailures = await warmAndCheck(toWarm);
   const sitemap = await assertSitemap(newlyLive);
 
   // Only announce once the sitemap shows the page AND the page itself rendered properly.
   const inSitemap = newlyLive.filter((s) => !sitemap.missing.includes(s));
-  const renderFailed = await warmAndCheck(inSitemap);
-  const safeToAnnounce = inSitemap.filter((s) => !renderFailed.some((f) => f.slug === s));
+  const safeToAnnounce = inSitemap.filter((s) => !warmFailures.some((f) => f.slug === s));
   const indexnow = await notifyIndexNow(safeToAnnounce);
 
-  const ok = sitemap.missing.length === 0 && renderFailed.length === 0;
+  const ok = sitemap.missing.length === 0 && warmFailures.length === 0;
 
   return NextResponse.json(
     {
@@ -137,7 +149,8 @@ export async function GET() {
       newlyLive,
       sitemapUrlCount: sitemap.urlCount,
       missingFromSitemap: sitemap.missing,
-      renderFailed,
+      warmed: toWarm,
+      warmFailures,
       indexnow,
     },
     { status: ok ? 200 : 500 }

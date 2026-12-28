@@ -29,8 +29,8 @@ export default function PrivacyPage() {
         <section>
           <h2 className="text-2xl font-semibold text-gray-900 mt-8 mb-3">1. Introduction</h2>
           <p>
-            Wedding Guest Style (&ldquo;we,&rdquo; &ldquo;us,&rdquo; &ldquo;our&rdquo;) operates the website
-            <Link href="/" className="text-blush-600 underline underline-offset-2"> https://weddinggueststyle.com</Link>.
+            Wedding Guest Style (&ldquo;we,&rdquo; &ldquo;us,&rdquo; &ldquo;our&rdquo;) operates the{" "}
+            <Link href="/" className="text-blush-600 underline underline-offset-2">Wedding Guest Style website</Link> at weddinggueststyle.com.
             This Privacy Policy explains what information we collect, how we use it, and the choices you have. By using
             our site, you agree to the practices described here.
           </p>

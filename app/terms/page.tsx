@@ -29,7 +29,7 @@ export default function TermsPage() {
         <section>
           <h2 className="text-2xl font-semibold text-gray-900 mt-8 mb-3">1. Acceptance of Terms</h2>
           <p>
-            By accessing or using <Link href="/" className="text-blush-600 underline underline-offset-2">https://weddinggueststyle.com</Link>
+            By accessing or using the <Link href="/" className="text-blush-600 underline underline-offset-2">Wedding Guest Style website</Link> at weddinggueststyle.com
             (&ldquo;the site,&rdquo; &ldquo;we,&rdquo; &ldquo;us&rdquo;), you agree to be bound by these Terms of
             Service. If you do not agree to these terms, please do not use the site.
           </p>

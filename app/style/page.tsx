@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import BarChart from "@/components/visuals/BarChart";
 import CompareTable from "@/components/visuals/CompareTable";
 import { picksForPillar } from "@/lib/featured";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Wedding guest dresses organized by silhouette and style: maxi, midi, knee-length, A-line, floral, modest, long-sleeve, and more. Picks for every preference.",
   alternates: { canonical: "https://weddinggueststyle.com/style" },
+  ...shareMeta({ title: "Wedding Guest Dresses by Style: Maxi, Midi, Floral & Modest", description: "Wedding guest dresses organized by silhouette and style: maxi, midi, knee-length, A-line, floral, modest, long-sleeve, and more. Picks for every preference.", path: "/style" }),
 };
 
 const STUDY_SOURCE =
@@ -69,7 +71,7 @@ export default async function StylePillarPage() {
       answer="Style is your choice within the dress code, not a substitute for it. Length carries formality first: Emily Post lists only a floor-length gown for white tie, allows a dressy cocktail dress at black tie, and opens up short dresses, long skirts and separates from semi-formal down. Fabric then sets the level within a length, so the same maxi reads formal in satin and casual in cotton."
       intro="Maxi, midi, tea-length, A-line, floral, sleeves, pockets and the details and accessories that finish an outfit. The table below shows which lengths each dress code allows; the guides under it explain where each style fits and which fabric makes it formal enough."
       lead={
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[3fr_2fr] items-start">
           <CompareTable
             kind="compare"
             title="Which lengths each dress code lists for women"

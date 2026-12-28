@@ -2,6 +2,8 @@
 /**
  * Anti-templating gate (global Rules 21 / 35 / 63). Shared; installed by install-seo-gates.mjs.
  *
+ * Compares WORDING (via check-copied-text.mjs, see section 0) and STRUCTURE.
+ *
  * ONE run per build covers the WHOLE site, so templating cannot creep in batch by batch:
  *   - every page vs every other page (live + scheduled), never only the new batch;
  *   - site-wide variety: no single intro style / section count / FAQ count / heading pattern /
@@ -21,10 +23,12 @@
  *
  * Severity: FAIL (exit 1) under package.json "seoGates": { "templating": "enforce" }, else WARN.
  * Wire it as `postbuild` (one run, after the HTML exists). npm fails the build on a non-zero postbuild.
- *   node scripts/check-templating.mjs [projectDir] [--json] [--no-ratchet] [--update-baseline]
+ *   node scripts/check-templating.mjs [projectDir] [--json] [--no-ratchet] [--update-baseline] [--wording-only]
  */
 import fs from "node:fs";
 import path from "node:path";
+import { spawnSync } from "node:child_process";
+import { fileURLToPath } from "node:url";
 
 const argv = process.argv.slice(2);
 const ROOT = path.resolve(argv.find((a) => !a.startsWith("--")) ?? ".");
@@ -226,6 +230,29 @@ function readRenderedPages() {
 // ---------- assemble one set ----------
 const source = [...readJsonPages(), ...readMarkdownPages()];
 const rendered = readRenderedPages();
+
+// ---------- 0. WORDING (runs first, on every page, whatever the structure result) ----------
+// Structure alone passed a site whose pages shared 70-75% of their sentences (energypips.com, dropped by
+// Google 2026-12-13). A missing or crashed wording check is a FAIL, never a silent structure-only pass.
+let wordingFailed = false;
+function done(code) { process.exit(code || wordingFailed ? 1 : 0); }
+if (!JSON_OUT) {
+  const here = path.dirname(fileURLToPath(import.meta.url));
+  const engine = [path.join(here, "check-copied-text.mjs"), path.join(here, "../copied-text/check-copied-text.mjs")].find((f) => fs.existsSync(f));
+  if (!engine) { console.log("FAIL  templating: check-copied-text.mjs is missing, so wording was not compared; run install-seo-gates.mjs"); wordingFailed = true; }
+  else {
+    const extra = source.filter((p) => !NON_ARTICLE.test(p.id)).map((p) => ({ id: p.id, html: `${p.intro} ${p.answer} ${p.body}`, unpublished: p.publish > today }));
+    // The check takes under a second; on 2026-12-27 one run waited 14 minutes on its stdin and stalled a whole
+    // audit (stealanegghub.com). Give it a time limit and one more try; a second timeout still FAILS below.
+    const run = () => spawnSync(process.execPath, [engine, ROOT, "--extra"], { input: JSON.stringify(extra), encoding: "utf8", maxBuffer: 5e7, timeout: Number(process.env.WORDING_TIMEOUT_MS) || 120000 });
+    let r = run();
+    if (r.error?.code === "ETIMEDOUT") r = run();
+    const out = (r.stdout ?? "").trimEnd();
+    if (out) console.log(out);
+    if (r.status !== 0) { wordingFailed = true; if (!/^FAIL/m.test(out)) console.log(`FAIL  templating: the wording check crashed: ${(r.stderr || r.error?.message || "").trim().split("\n").slice(-3).join(" ")}`); }
+  }
+  if (argv.includes("--wording-only")) done(0);
+}
 // Source files are the more exact reading (real intro/answer fields, and they include scheduled
 // pages); the rendered HTML adds every shipped page that has no source file (content in .tsx, etc.).
 const byId = new Map();
@@ -236,7 +263,7 @@ const pages = [...byId.values()].filter((p) => p.headings.length >= 2 && !NON_AR
 if (pages.length < 2) {
   const why = !source.length && !rendered.length ? "found no article pages in content/, data/, posts/ or the build output — run it after `next build` (postbuild)" : "fewer than 2 article pages";
   console.log(`${pages.length || source.length || rendered.length ? "PASS" : "WARN"}  templating: ${why}`);
-  process.exit(0);
+  done(0);
 }
 
 const bucket = (n, size) => Math.floor(n / size);
@@ -347,15 +374,15 @@ if (!ON_CI && !NO_RATCHET && !findings.length && cohortCleared && (improved || F
 }
 
 // ---------- report ----------
-if (JSON_OUT) { console.log(JSON.stringify({ pages: N, meanSim, findings, fixable: [...fixable], pairs, sk }, null, 1)); process.exit(0); }
+if (JSON_OUT) { console.log(JSON.stringify({ pages: N, meanSim, findings, fixable: [...fixable], pairs, sk }, null, 1)); done(0); }
 const srcCount = sk.filter((s) => s.from === "source").length;
 console.log(`templating: ${N} pages (${N - srcCount} rendered, ${srcCount} from source${sk.some((s) => s.scheduled) ? `, ${sk.filter((s) => s.scheduled).length} scheduled` : ""}); average similarity ${(meanSim * 100).toFixed(1)}%${base ? ` (baseline ${(base.meanSim * 100).toFixed(1)}%)` : ""}`);
 for (const k of ["intro", "sections", "faqs", "format", "answerLen"]) console.log(`  ${k}: ${dist(k).slice(0, 6).map(([v, n]) => `${v}×${n}`).join("  ")}`);
-if (!findings.length) { console.log("PASS  templating: no near-duplicate pairs, no dominant skeleton, no template cluster, no drift"); process.exit(0); }
+if (!findings.length) { console.log("PASS  templating: no near-duplicate pairs, no dominant skeleton, no template cluster, no drift"); done(0); }
 if (EXEMPT) {
   for (const f of findings) console.log(`INFO  templating: ${f.msg}`);
   console.log("      owner-protected site (owner-exempt.json): report only, do not de-template");
-  process.exit(0);
+  done(0);
 }
 const blocking = findings.filter((f) => f.fix.length);
 for (const f of findings.filter((f) => !f.fix.length))
@@ -363,4 +390,4 @@ for (const f of findings.filter((f) => !f.fix.length))
 for (const f of blocking)
   console.log(`${ENFORCE ? "FAIL" : "WARN"}  templating: ${f.msg}\n      change ONLY these unpublished page(s): ${f.fix.slice(0, 12).join(", ")}${f.fix.length > 12 ? ` (+${f.fix.length - 12} more)` : ""}`);
 if (blocking.length) console.log("      fix: vary intro style, answer length, question headings, section/FAQ counts or format on the unpublished pages listed (Rule 35). Never edit a published page to pass this gate.");
-process.exit(ENFORCE && blocking.length ? 1 : 0);
+done(ENFORCE && blocking.length ? 1 : 0);

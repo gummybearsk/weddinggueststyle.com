@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/PageSchema";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
+import { shareMeta } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
-  title: "Privacy Policy",
-  description: "Privacy policy for Wedding Guest Style — how we collect, use, and protect your information.",
+  title: { absolute: "Privacy Policy: What Wedding Guest Style Collects" },
+  description:
+    "Privacy policy for Wedding Guest Style: what analytics we collect, who is asked first, what happens to photos in the color check, and how to contact us.",
   alternates: { canonical: "https://weddinggueststyle.com/privacy" },
+  ...shareMeta({ title: "Privacy Policy: What Wedding Guest Style Collects", description: "Privacy policy for Wedding Guest Style: what analytics we collect, who is asked first, what happens to photos in the color check, and how to contact us.", path: "/privacy" }),
 };
 
 export default function PrivacyPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <nav className="text-sm text-gray-400 mb-5" aria-label="Breadcrumb">
+      <PageSchema type="WebPage" name="Privacy Policy" description="Privacy policy for Wedding Guest Style: what analytics we collect, who is asked first, what happens to photos in the color check, and how to contact us." path="/privacy" />
+      <nav className="text-sm text-gray-600 mb-5" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-blush-600 transition-colors">Home</Link>
         <span className="mx-2">→</span>
         <span className="text-gray-600">Privacy Policy</span>
       </nav>
 
       <h1 className="text-4xl font-bold text-gray-900 mb-3">Privacy Policy</h1>
-      <p className="text-sm text-gray-500 mb-8">Last updated: November 26, 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Last updated: {longDate(PAGE_DATES["/privacy"])}</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 leading-relaxed">
         <section>
@@ -40,7 +46,13 @@ export default function PrivacyPage() {
           <p>
             <strong>Automatically collected information:</strong> Like most websites, we collect standard analytics
             data when you visit, including: IP address (anonymized), browser type, device type, pages visited, time
-            on site, referring website, and approximate location (country/city level).
+            on site, referring website, and approximate location (country/city level). We also count clicks on
+            product links and share buttons, and uses of the site&apos;s free tools.
+          </p>
+          <p>
+            <strong>Photos in the dress color check:</strong> a photo you choose there is opened and
+            measured inside your own browser. It is not uploaded, stored or shared. Analytics records only that the
+            tool was used and which of its four results appeared, never the photo or anything in it.
           </p>
         </section>
 

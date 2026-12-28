@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import DressCodeDecoderSection from "@/components/DressCodeDecoderSection";
 import DressCodeLadder from "@/components/visuals/DressCodeLadder";
 import { picksForPillar } from "@/lib/featured";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   description:
     "Wedding dress codes from white tie to casual: all 7 types in order, with what women and men wear for each, plus what to wear when the invitation names none.",
   alternates: { canonical: "https://weddinggueststyle.com/dress-code" },
+  ...shareMeta({ title: "Wedding Dress Codes Explained: 7 Types & What Guests Wear", description: "Wedding dress codes from white tie to casual: all 7 types in order, with what women and men wear for each, plus what to wear when the invitation names none.", path: "/dress-code" }),
 };
 
 const LADDER_CAPTION = `Garment lists: ${DRESS_CODE_SOURCE.publisher}, "${DRESS_CODE_SOURCE.title}", read ${DRESS_CODE_SOURCE.readOn}. Emily Post files cocktail dresses under semi-formal, so they share a rung.`;
@@ -42,7 +44,7 @@ export default async function DressCodePillarPage() {
       answer="Wedding dress codes run, most formal first: white tie, black tie, black tie optional, semi-formal and cocktail, dressy casual, then casual. The higher the code, the longer the dress and the darker and more formal the suit, up to a tuxedo at black tie and a tailcoat at white tie."
       intro="Wedding dress codes tell guests how formal to be, and each phrase on an invitation maps to specific clothes for women and for men. Pick the code from your invitation in the decoder below to see both lists, use the ladder to see where it sits, and open the full guide for the edge cases: time of day, venue, season, colour and what to do when the invitation says nothing at all."
       lead={
-        <div className="grid gap-8 lg:grid-cols-2 items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 items-start">
           <DressCodeDecoderSection basePath="/dress-code" />
           <DressCodeLadder caption={LADDER_CAPTION} />
         </div>

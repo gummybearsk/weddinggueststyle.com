@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import BarChart from "@/components/visuals/BarChart";
 import CompareTable from "@/components/visuals/CompareTable";
 import { picksForPillar } from "@/lib/featured";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Wedding guest dresses for every season. Summer cottons, fall long-sleeves, winter velvets, and spring florals — organized by what works when. 2026 edit.",
   alternates: { canonical: "https://weddinggueststyle.com/season" },
+  ...shareMeta({ title: "Wedding Guest Dresses by Season: Spring to Winter", description: "Wedding guest dresses for every season. Summer cottons, fall long-sleeves, winter velvets, and spring florals — organized by what works when. 2026 edit.", path: "/season" }),
 };
 
 const STUDY_SOURCE =
@@ -75,7 +77,7 @@ export default async function SeasonPillarPage() {
       answer="Choose by the weather on the day, not the name of the season: the dress code sets length and formality, and the month changes fabric weight, sleeves, layers and shoes. NOAA's climate normals show why the label misleads, with average March highs of 47°F in Chicago and 81°F in Miami. Check the venue's normal high and low, dress the code for the high, and carry a layer for the low."
       intro="Every season changes the fabric, sleeves and layers a dress code calls for, but not the code itself. Use the climate table below to see how different the same month can be from city to city, then open the guide for your season: summer, fall, winter, spring and the December holiday codes, with the fall shoes and mother of the bride guides alongside."
       lead={
-        <div className="grid gap-8 lg:grid-cols-2 items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-2 items-start">
           <CompareTable
             kind="compare"
             title="Average high / low by city: March vs July (°F)"

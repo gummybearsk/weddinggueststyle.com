@@ -133,6 +133,8 @@ export interface PageData {
   hub?: { label: string; href: string };
   /** Diagram shown directly under the answer. */
   heroVisual?: Visual;
+  /** Interactive tool rendered in its own section below the header (guide pages). */
+  tool?: "white-check";
   brief?: PageBrief;
 }
 

@@ -1,5 +1,6 @@
 'use client'
 
+import { useEffect } from 'react'
 import Script from 'next/script'
 import { ConsentBanner, useConsent } from './ConsentBanner'
 
@@ -17,6 +18,28 @@ import { ConsentBanner, useConsent } from './ConsentBanner'
  */
 export function Analytics() {
   const { consent, needsAsking, decide } = useConsent()
+
+  // One listener counts the clicks that matter (2026-12-28: GA4 had no custom events, so
+  // affiliate clicks, shares and tool use could not be measured). Sends nothing without consent.
+  useEffect(() => {
+    if (consent !== 'granted') return
+    const send = (name: string, params: Record<string, string>) =>
+      (window as unknown as { gtag?: (...a: unknown[]) => void }).gtag?.('event', name, params)
+    const onClick = (e: MouseEvent) => {
+      const el = e.target instanceof Element ? e.target : null
+      const a = el?.closest('a[href]')
+      if (a?.getAttribute('rel')?.includes('sponsored')) {
+        const asin = a.getAttribute('href')?.match(/\/dp\/([A-Z0-9]{10})/)?.[1]
+        return send('affiliate_click', { item: asin ?? 'other', page: location.pathname })
+      }
+      const share = el?.closest('[data-share]')?.getAttribute('data-share')
+      if (share) return send('share_click', { method: share })
+      const code = el?.closest('[data-dress-code]')?.getAttribute('data-dress-code')
+      if (code) send('tool_use', { tool: 'dress_code_decoder', result: code })
+    }
+    document.addEventListener('click', onClick, true)
+    return () => document.removeEventListener('click', onClick, true)
+  }, [consent])
 
   return (
     <>

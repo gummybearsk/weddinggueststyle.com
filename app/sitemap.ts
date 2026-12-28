@@ -1,5 +1,6 @@
 import { MetadataRoute } from "next";
 import { getAllSlugs, getPageData } from "@/lib/getPages";
+import { PAGE_DATES } from "@/lib/pageDates";
 
 // Revalidate hourly so a daily cron always finds it expired (Rule 17a). Scheduled pages appear in /sitemap.xml on their publish date
 // without requiring a manual deploy. Required by Rule 17 for any site using publishDate gating.
@@ -38,12 +39,12 @@ export default function sitemap(): MetadataRoute.Sitemap {
 
   // Trust-page lastmod reflects when each page was last actually edited (Rule 17 — never `new Date()`)
   const trustPages = [
-    { url: `${baseUrl}/about`,             priority: 0.5, lastMod: "2026-05-25" }, // edited today (author swap, AI disclosure)
-    { url: `${baseUrl}/editorial`,         priority: 0.5, lastMod: "2026-04-15" },
-    { url: `${baseUrl}/privacy`,           priority: 0.3, lastMod: "2026-11-26" },
-    { url: `${baseUrl}/terms`,             priority: 0.3, lastMod: "2026-10-22" }, // false claims removed
-    { url: `${baseUrl}/contact`,           priority: 0.4, lastMod: "2026-10-22" },
-    { url: `${baseUrl}/author/sukie-gao`,  priority: 0.5, lastMod: "2026-05-25" }, // new page
+    { url: `${baseUrl}/about`,             priority: 0.5, lastMod: PAGE_DATES["/about"] },
+    { url: `${baseUrl}/editorial`,         priority: 0.5, lastMod: PAGE_DATES["/editorial"] },
+    { url: `${baseUrl}/privacy`,           priority: 0.3, lastMod: PAGE_DATES["/privacy"] },
+    { url: `${baseUrl}/terms`,             priority: 0.3, lastMod: PAGE_DATES["/terms"] },
+    { url: `${baseUrl}/contact`,           priority: 0.4, lastMod: PAGE_DATES["/contact"] },
+    { url: `${baseUrl}/author/sukie-gao`,  priority: 0.5, lastMod: PAGE_DATES["/author/sukie-gao"] },
   ].map((p) => ({
     url: p.url,
     lastModified: new Date(p.lastMod),
@@ -54,8 +55,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   return [
     {
       url: baseUrl,
-      // Homepage was last edited today (hero refactor, pillar links). Never use `new Date()` here — wastes Google's crawl budget per Rule 17.
-      lastModified: new Date("2026-10-22"), // dress-code pivot rebuild
+      lastModified: new Date(PAGE_DATES["/"]),
       changeFrequency: "daily" as const,
       priority: 1,
     },

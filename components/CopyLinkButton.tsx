@@ -22,11 +22,11 @@ export default function CopyLinkButton({ url, title, className }: { url: string;
   }
   return (
     <>
-      <button type="button" onClick={copy} className={className} aria-live="polite">
+      <button type="button" data-share="Copy link" onClick={copy} className={className} aria-live="polite">
         {copied ? "Copied" : "Copy link"}
       </button>
       {canShare && (
-        <button type="button" onClick={() => navigator.share({ title, url }).catch(() => {})} className={className}>
+        <button type="button" data-share="Other apps" onClick={() => navigator.share({ title, url }).catch(() => {})} className={className}>
           Other apps…
         </button>
       )}

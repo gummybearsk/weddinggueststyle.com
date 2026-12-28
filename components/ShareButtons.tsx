@@ -46,6 +46,7 @@ export default function ShareButtons({
   const link = (l: { name: string; href: string }) => (
     <a
       key={l.name}
+      data-share={l.name}
       href={l.href}
       target={l.name === "Email" ? undefined : "_blank"}
       rel="noopener noreferrer nofollow"

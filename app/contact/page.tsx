@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/PageSchema";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
+import { shareMeta } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
-  title: "Contact — Wedding Guest Style",
+  title: { absolute: "Contact Wedding Guest Style: Questions, Corrections" },
   description:
-    "Get in touch with Wedding Guest Style. Editorial feedback, corrections, partnership inquiries, and reader questions are welcome.",
+    "Contact Wedding Guest Style by email or Instagram with dress code questions, corrections to a guide, or press inquiries. For Amazon orders, contact Amazon.",
   alternates: { canonical: "https://weddinggueststyle.com/contact" },
+  ...shareMeta({ title: "Contact Wedding Guest Style: Questions, Corrections", description: "Contact Wedding Guest Style by email or Instagram with dress code questions, corrections to a guide, or press inquiries. For Amazon orders, contact Amazon.", path: "/contact" }),
 };
 
 export default function ContactPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <nav className="text-sm text-gray-400 mb-5" aria-label="Breadcrumb">
+      <PageSchema type="ContactPage" name="Contact" description="Contact Wedding Guest Style by email or Instagram with dress code questions, corrections to a guide, or press inquiries. For Amazon orders, contact Amazon." path="/contact" />
+      <nav className="text-sm text-gray-600 mb-5" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-blush-600 transition-colors">Home</Link>
         <span className="mx-2">→</span>
         <span className="text-gray-600">Contact</span>
       </nav>
 
       <h1 className="display-serif text-4xl sm:text-5xl text-ink-900 mb-3">Contact</h1>
+      <p className="text-sm text-gray-500 mb-6">Last updated: {longDate(PAGE_DATES["/contact"])}</p>
       <p className="text-sm text-gray-500 mb-10">
         We read every message. Response time is typically 2–5 business days.
       </p>
@@ -38,6 +44,10 @@ export default function ContactPage() {
           </p>
           <p className="text-sm text-gray-500 italic">
             Please include the relevant page URL and a clear subject line so we can route your message faster.
+          </p>
+          <p>
+            We don&apos;t sell or ship anything ourselves. For an order, a return or a refund, go to{" "}
+            <a href="https://www.amazon.com/gp/help/customer/display.html" target="_blank" rel="noopener noreferrer" className="text-blush-600 underline underline-offset-2">Amazon customer service</a>.
           </p>
         </section>
 

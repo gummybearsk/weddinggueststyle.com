@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import BarChart from "@/components/visuals/BarChart";
 import CompareTable from "@/components/visuals/CompareTable";
 import { picksForPillar } from "@/lib/featured";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Wedding guest dresses cut for every figure. Plus size, petite, maternity, over-50, and silhouettes built to flatter — not hide.",
   alternates: { canonical: "https://weddinggueststyle.com/body-type" },
+  ...shareMeta({ title: "Wedding Guest Dresses by Body Type: Plus, Petite, Over 50", description: "Wedding guest dresses cut for every figure. Plus size, petite, maternity, over-50, and silhouettes built to flatter — not hide.", path: "/body-type" }),
 };
 
 const STUDY_SOURCE =
@@ -94,7 +96,7 @@ export default async function BodyTypePillarPage() {
       answer="Fit decides which size chart and cut you buy, not which dress code you follow: petite, plus-size, pregnant and over-50 guests dress to the same lists as everyone else. The most useful rule is to buy by your bust, waist and hip measurements against each brand's own chart, because regular (00–20), petite (00P–20P) and plus (14W–40W) are separate U.S. standard figure types and labels do not line up across brands."
       intro="Petite, plus-size, over-50, mother of the bride, maternity and modest: how each is sized, which cuts fit, and what to check before ordering. The table below sets the U.S. sizing standards side by side; the guides under it cover each fit in detail."
       lead={
-        <div className="grid gap-8 lg:grid-cols-[3fr_2fr] items-start">
+        <div className="grid grid-cols-[minmax(0,1fr)] gap-8 lg:grid-cols-[3fr_2fr] items-start">
           <CompareTable
             kind="compare"
             title="How each size category is defined"

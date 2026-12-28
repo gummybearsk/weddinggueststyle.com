@@ -10,6 +10,8 @@ body {
   color: #1A1815;
   background: #FBF9F3;
   font-feature-settings: "ss01", "kern";
+  /* Long web addresses and search patterns wrap instead of pushing phone pages sideways. */
+  overflow-wrap: break-word;
 }
 
 /* Editorial typography defaults */

@@ -5,6 +5,9 @@
  *   node scripts/check-error-boundary.mjs [projectDir]
  *   node check-error-boundary.mjs --fleet <folder>     every Next.js project in a folder
  *
+ * Sites with several root layouts (route groups such as app/(en), app/(es), each with its own
+ * layout, and no app/layout) need error.tsx in every such group and global-error.tsx in app/.
+ *
  * Also WARNS (never fails, so existing sites keep building) when an error page carries a robots
  * noindex: Google's renderer can land on that page after a transient failure, such as script files
  * replaced by a deploy between fetch and render, and the noindex then drops a healthy page from the
@@ -19,11 +22,28 @@ function check(root) {
   const app = ["app", "src/app"].map((a) => path.join(root, a)).find((a) => fs.existsSync(a));
   if (!app) return null;
   const faults = [], warns = [];
-  for (const [base, must] of [["error", /use client/], ["global-error", /<html/i]]) {
-    const f = EXT.map((e) => path.join(app, `${base}.${e}`)).find((p) => fs.existsSync(p));
-    if (!f) faults.push(`missing ${path.relative(root, app)}/${base}.tsx`);
+  const find = (dir, base) => EXT.map((e) => path.join(dir, `${base}.${e}`)).find((p) => fs.existsSync(p));
+  // Multiple root layouts (one per language, Rule 74 LANG-MATCH): app/ has no layout, each route
+  // group "(xx)" with its own layout is a root and needs its own error page; global-error stays in app/.
+  const groupRoots = find(app, "layout") ? [] : fs.readdirSync(app, { withFileTypes: true })
+    .filter((d) => d.isDirectory() && /^\(.+\)$/.test(d.name) && find(path.join(app, d.name), "layout"))
+    .map((d) => path.join(app, d.name));
+  const targets = [["global-error", /<html/i, app]];
+  if (groupRoots.length) for (const g of groupRoots) targets.unshift(["error", /use client/, g]);
+  else targets.unshift(["error", /use client/, app]);
+  for (const [base, must, dir] of targets) {
+    const f = find(dir, base);
+    if (!f) faults.push(`missing ${path.relative(root, dir)}/${base}.tsx`);
     else {
-      const t = fs.readFileSync(f, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      const read = (p) => fs.readFileSync(p, "utf8").replace(/\/\*[\s\S]*?\*\//g, "").replace(/^\s*\/\/.*$/gm, "");
+      let t = read(f);
+      // A route group may re-export the shared boundary: export { default } from '../error'. Judge the
+      // file it points to; the re-exporting file still needs its own "use client" (forsakenhub.com, 2026-12-26).
+      const re = t.match(/export\s*\{\s*default\s*\}\s*from\s*["'](\.[^"']+)["']/)?.[1];
+      if (re && /use client/.test(t)) {
+        const to = path.resolve(path.dirname(f), re), src = [to, ...EXT.map((e) => `${to}.${e}`)].find((p) => fs.existsSync(p) && fs.statSync(p).isFile());
+        if (src) t = read(src);
+      }
       if (!must.test(t) || !/export default/.test(t)) faults.push(`${path.relative(root, f)} is not a working boundary`);
       if (/Application error: a (client|server)-side exception/i.test(t)) faults.push(`${path.relative(root, f)} repeats the generic error text`);
       if (/<meta[^>]*name=["']robots["'][^>]*noindex/i.test(t)) warns.push(`${path.relative(root, f)} has a robots noindex (a transient render failure can de-index a good page)`);

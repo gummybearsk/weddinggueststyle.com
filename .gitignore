@@ -65,3 +65,10 @@ research/keywords-longtail/
 # GSC-Webmaster data folders (owner rule 2026-09-15)
 /GSC & Webmaster/
 !scripts/check-meta-lengths.mjs
+!scripts/check-link-prefetch.mjs
+!scripts/check-experience-claims.mjs
+!scripts/check-shared-tool.mjs
+!scripts/check-copied-text.mjs
+!scripts/test-white-check.mjs
+!scripts/white-check-samples.json
+!scripts/white-check-reference-samples.json

@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import VerdictTable from "@/components/visuals/VerdictTable";
 import BarChart from "@/components/visuals/BarChart";
 import { picksForPillar } from "@/lib/featured";
@@ -17,6 +18,7 @@ export const metadata: Metadata = {
   description:
     "Wedding guest dresses for every venue: beach, garden, vineyard, Indian wedding and formal ballroom, with picks that match the location and its unwritten rules.",
   alternates: { canonical: "https://weddinggueststyle.com/venue" },
+  ...shareMeta({ title: "Wedding Guest Dresses by Venue: Beach, Garden, Ballroom", description: "Wedding guest dresses for every venue: beach, garden, vineyard, Indian wedding and formal ballroom, with picks that match the location and its unwritten rules.", path: "/venue" }),
 };
 
 const STUDY_SOURCE =

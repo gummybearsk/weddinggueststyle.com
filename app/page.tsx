@@ -23,6 +23,10 @@ import {
   venueSections,
   homepageFaqs,
 } from "@/lib/homepageData";
+import AuthorByline from "@/components/AuthorByline";
+import PageSchema from "@/components/PageSchema";
+import { PAGE_DATES } from "@/lib/pageDates";
+import { shareMeta } from "@/lib/siteMeta";
 import { orderSeasonSections } from "@/lib/seasonOrder";
 
 export const metadata: Metadata = {
@@ -36,6 +40,7 @@ export const metadata: Metadata = {
       "x-default": "https://weddinggueststyle.com",
     },
   },
+  ...shareMeta({ title: "Wedding Guest Attire for Women & Men: All 7 Dress Codes", description: "Wedding guest attire for women and men, decoded for all 7 dress codes from white tie to casual: what to wear, what to avoid, and in-stock picks for each.", path: "" }),
 };
 
 function FAQSchema() {
@@ -152,6 +157,7 @@ export default async function HomePage() {
   const seasonLabel = season.charAt(0).toUpperCase() + season.slice(1);
   const asOf = priceAsOfLabel();
   const colorsGuideLive = getPublishedPageData("wedding-guest-dress-colors-to-avoid") !== null;
+  const photoCheckLive = getPublishedPageData("can-you-wear-white-to-a-wedding") !== null;
   const guideGroups = getPillarGroups("dress-code").filter((g) =>
     ["Dress code guides", "For men", "Etiquette: can I wear…?"].includes(g.label),
   );
@@ -160,6 +166,7 @@ export default async function HomePage() {
     <>
       <FAQSchema />
       <WebsiteSchema />
+      <PageSchema name="Wedding Guest Attire for Women &amp; Men: All 7 Dress Codes" description="Wedding guest attire for women and men, decoded for all 7 dress codes from white tie to casual: what to wear, what to avoid, and in-stock picks for each." path="/" />
 
       {/* Persistent CTA once the reader is past the fold. */}
       <StickyEditorPick product={featured[0]?.products[0] ?? null} />
@@ -278,8 +285,16 @@ export default async function HomePage() {
                   guide goes through each one.
                 </>
               )}
+              {photoCheckLive && (
+                <>
+                  {" "}Not sure about yours?{" "}
+                  <Link href="/can-you-wear-white-to-a-wedding" className="text-blush-600 underline underline-offset-2">Check a photo of your dress</Link>{" "}
+                  for free.
+                </>
+              )}
             </p>
             <h3 className="display-serif text-2xl text-ink-900 pt-6">Our editorial standards</h3>
+            <AuthorByline publishDate={PAGE_DATES["/"]} />
             <p>
               Wedding Guest Style does not accept paid placements, sponsored reviews, free-product partnerships, or
               pay-to-feature deals. Products are matched to each page by searching Amazon for its topic, and their

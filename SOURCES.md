@@ -43,6 +43,16 @@ and the Amazon products the site merchandises against them.
 | S24 | **Sikh Sabha of New Jersey — *Your first time in a Gurdwara?*** — https://www.sikhsabhanj.org/visit | Tier 1: the gurdwara's own visitor rules (primary party for its practice; one congregation, so cited as theirs, not as universal). Found as a source ChatGPT cited in the 2026-11-28 ChatGPT check. | WebFetch 200 | 2026-11-29: head covered inside, scarves at the door; shoes on racks at entrance; modest dress — long trousers or long skirt, shoulders covered, no short dresses or shorts; Punjabi clothes not needed; floor seating, chairs available. Used on indian-wedding-guest-dresses (FAQ). |
 | S4 | **Author's own wear-testing and photography** | **Does not exist yet.** The owner confirmed (2026-09-24) that no personal stories, wear-tests or photos were ever supplied; every such passage was AI-written and was removed from all 130 pages that day. This row stays empty until Sukie supplies real material. | — | — |
 
+
+### Added 2026-12-28 (photo check page)
+
+| Source | What it supports | Read |
+|---|---|---|
+| W3C CSS Color Module Level 4, named colors: https://www.w3.org/TR/css-color-4/#named-colors | exact values in the shade table on /can-you-wear-white-to-a-wedding | 2026-12-28 |
+| Vogue, Can You Wear White to a Wedding?: https://www.vogue.com/article/can-you-wear-white-to-a-wedding (re-read in full) | near-whites, base-versus-print rule, lace, photographs | 2026-12-28 |
+| Wikimedia Commons, File:Royal_Wedding_Stockholm_2010-Konserthuset-048.jpg (Holger Motzkau, CC BY-SA 3.0), resized to `public/images/guides/can-you-wear-white-to-a-wedding.jpg` | hero photo; caption uses only the file description | 2026-12-28 |
+| scripts/white-check-samples.json: 118 labelled spots from 103 photos (pixel samples only, no images stored); R* rows chosen by an independent reviewer for difficult light. scripts/white-check-reference-samples.json: 102 first-tap spots in 54 photos and 96 dress + white-spot pairs in 39 of them, chosen by the same reviewer (pixel samples only; both files resampled 2026-12-28 exactly as the live tool samples). S13 recount 2026-12-28 on the 944 "Is this too white?" posts: print/pattern/floral/flower words 189, photo/picture/image/camera/flash/lighting/in person/real life 154 | accuracy figures of the photo check | 2026-12-28 |
+
 ## Citing rule (owner, 2026-09-25)
 
 If a named, verifiable source states a fact, use the fact and attribute it to that source in the sentence ("NOAA's climate normals put…"). Never present a cited finding as the site's own experience, and never drop a sourced fact just because the source is not on the list above — verify it and add a row.

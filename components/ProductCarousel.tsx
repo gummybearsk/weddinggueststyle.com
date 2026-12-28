@@ -118,7 +118,7 @@ export default function ProductCarousel({
       {/* Scroll indicators (mobile) + See all link */}
       <div className="mt-4 flex items-center justify-between">
         {/* Mobile scroll hint */}
-        <div className="flex md:hidden items-center gap-1.5 text-xs text-gray-400">
+        <div className="flex md:hidden items-center gap-1.5 text-xs text-gray-600">
           <svg
             className="w-4 h-4"
             fill="none"

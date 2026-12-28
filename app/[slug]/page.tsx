@@ -23,6 +23,9 @@ import { productCapFor } from "@/lib/productCap";
 import { computeInsights, deriveBestFor, deriveRationale } from "@/lib/priceInsights";
 import VisualBlock from "@/components/visuals/VisualBlock";
 import InlineLinks from "@/components/InlineLinks";
+import WhiteChecker from "@/components/WhiteChecker";
+import { schemaName } from "@/lib/schemaName";
+import { shareMeta } from "@/lib/siteMeta";
 import { getPrimaryHub } from "@/lib/taxonomy";
 import type { PageData } from "@/lib/types";
 
@@ -51,12 +54,12 @@ export async function generateMetadata({ params }: PageProps): Promise<Metadata>
   return {
     title: fitTitle(page.metaTitle),
     description: page.metaDescription,
-    openGraph: {
+    ...shareMeta({
       title: page.metaTitle,
       description: page.metaDescription,
-      url: `https://weddinggueststyle.com/${page.slug}`,
-      type: "website",
-    },
+      path: `/${page.slug}`,
+      image: page.heroImage ? { url: page.heroImage.url, alt: page.heroImage.alt } : undefined,
+    }),
     alternates: {
       canonical: `https://weddinggueststyle.com/${page.slug}`,
       languages: {
@@ -118,7 +121,7 @@ function ItemListSchema({ products, title }: { products: Product[]; title: strin
       position: i + 1,
       item: {
         "@type": "Product",
-        name: product.title,
+        name: schemaName(product.title),
         description: product.title,
         image: product.image,
         url: product.url,
@@ -414,7 +417,7 @@ function GuidePage({ page, products, asOf }: { page: PageData; products: Product
       {shop.length > 0 && <ItemListSchema products={shop} title={`Shop the look: ${page.title}`} />}
 
       <div className="bg-ivory border-b border-ink-200">
-        <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-12">
+        <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pt-10 pb-10 sm:pt-14 sm:pb-12">
           <nav className="text-[11px] uppercase tracking-[0.18em] text-ink-500 mb-8 flex items-center gap-2" aria-label="Breadcrumb">
             <Link href="/" className="hover:text-blush-600 transition-colors">Home</Link>
             <span className="text-ink-300">/</span>
@@ -436,16 +439,27 @@ function GuidePage({ page, products, asOf }: { page: PageData; products: Product
             <div className="mt-8 border-l-4 border-blush-500 bg-white px-5 py-4 sm:px-6 sm:py-5">
               <p className="text-[11px] uppercase tracking-[0.18em] text-blush-700 mb-2">The short answer</p>
               <p className="text-lg sm:text-xl text-ink-900 leading-relaxed">{page.answer}</p>
+              {page.tool && (
+                <p className="mt-3 text-base">
+                  <a href="#photo-check" className="font-medium text-blush-700 underline underline-offset-4 hover:text-blush-900">
+                    Check a photo of your dress &darr;
+                  </a>
+                </p>
+              )}
             </div>
           )}
           <p className="mt-6 text-base sm:text-lg text-ink-700 leading-[1.75] font-light">{page.intro}</p>
-          <div className="max-w-3xl">
-            <HeroImage image={page.heroImage} />
-          </div>
+          {!page.tool && <HeroImage image={page.heroImage} />}
         </div>
       </div>
 
-      <div className="max-w-6xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+      <div className="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8 pb-8">
+        {page.tool === "white-check" && (
+          <div id="photo-check" className="mt-10 scroll-mt-24">
+            <WhiteChecker />
+          </div>
+        )}
+        {page.tool && <HeroImage image={page.heroImage} />}
         {/* Products sit right after the answer and the diagram: readers rarely scroll to the
             bottom of a 2,000-word guide to find them. */}
         {shop.length > 0 && (
@@ -456,15 +470,15 @@ function GuidePage({ page, products, asOf }: { page: PageData; products: Product
             {asOf && <p className="mt-4 text-xs text-ink-400 font-light">{asOf}</p>}
           </section>
         )}
-        <div className="max-w-3xl">
+        <div>
           <VisualBlock visual={page.heroVisual} />
         </div>
-        <div className="max-w-3xl">
+        <div>
           <div className="pt-2">
             <GuideSections sections={page.contentSections} />
           </div>
         </div>
-        <div className="max-w-3xl">
+        <div>
           {page.faqs.length > 0 && <FAQ faqs={page.faqs} />}
           <SourcesList sources={page.sources} />
           <div className="mt-10 pt-6 border-t border-ink-200">

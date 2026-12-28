@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/PageSchema";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
+import { shareMeta } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
-  title: "About Wedding Guest Style",
-  description: "Wedding Guest Style is a curated guide to the best wedding guest dresses for every season, dress code, and venue. Our editorial mission and process.",
+  title: { absolute: "About Wedding Guest Style: Who Runs It and How" },
+  description:
+    "About Wedding Guest Style: who edits it, where the dress codes and products come from, how prices are checked each day, and how the site earns its money.",
   alternates: { canonical: "https://weddinggueststyle.com/about" },
+  ...shareMeta({ title: "About Wedding Guest Style: Who Runs It and How", description: "About Wedding Guest Style: who edits it, where the dress codes and products come from, how prices are checked each day, and how the site earns its money.", path: "/about" }),
 };
 
 export default function AboutPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <nav className="text-sm text-gray-400 mb-5" aria-label="Breadcrumb">
+      <PageSchema type="AboutPage" name="About Wedding Guest Style" description="About Wedding Guest Style: who edits it, where the dress codes and products come from, how prices are checked each day, and how the site earns its money." path="/about" />
+      <nav className="text-sm text-gray-600 mb-5" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-blush-600 transition-colors">Home</Link>
         <span className="mx-2">→</span>
         <span className="text-gray-600">About</span>
       </nav>
 
       <h1 className="text-4xl font-bold text-gray-900 mb-3">About Wedding Guest Style</h1>
-      <p className="text-sm text-gray-500 mb-10">Last updated: September 24, 2026</p>
+      <p className="text-sm text-gray-500 mb-10">Last updated: {longDate(PAGE_DATES["/about"])}</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 leading-relaxed">
         <section>
@@ -41,7 +47,7 @@ export default function AboutPage() {
           <p>
             Every dress page is organised around one question a guest actually has — a dress code, a colour,
             a season, a fit — and explains the answer before it shows a single product. Dress-code
-            definitions follow the Emily Post Institute&apos;s attire guide and are cited on the page.
+            definitions follow the Emily Post Institute&apos;s <a href="https://emilypost.com/advice/attire-guide-dress-codes-from-casual-to-white-tie" target="_blank" rel="noopener noreferrer" className="text-blush-600 underline underline-offset-2">attire guide</a> and are cited on the page.
           </p>
           <p>
             The products themselves come from Amazon, matched to each page by searching for its topic.

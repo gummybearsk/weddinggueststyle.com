@@ -43,6 +43,7 @@ export default function DressCodeDecoder({
             <button
               key={r.key}
               type="button"
+              data-dress-code={r.key}
               role="tab"
               aria-selected={active === r.key}
               aria-controls={`code-${r.key}`}

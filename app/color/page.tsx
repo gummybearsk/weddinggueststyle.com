@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import PillarHub from "@/components/PillarHub";
+import { shareMeta } from "@/lib/siteMeta";
 import BarChart from "@/components/visuals/BarChart";
 import { picksForPillar } from "@/lib/featured";
 import { primeAmazonData } from "@/lib/amazonData";
@@ -18,6 +19,7 @@ export const metadata: Metadata = {
   description:
     "Wedding guest dresses by color: black, brown, pink, blue, green, red and metallics, the shades that suit each dress code, and the colors that need care.",
   alternates: { canonical: "https://weddinggueststyle.com/color" },
+  ...shareMeta({ title: "Wedding Guest Dresses by Color: Shades for Every Dress Code", description: "Wedding guest dresses by color: black, brown, pink, blue, green, red and metallics, the shades that suit each dress code, and the colors that need care.", path: "/color" }),
 };
 
 const STUDY_SOURCE =

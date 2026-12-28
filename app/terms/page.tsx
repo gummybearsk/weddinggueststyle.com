@@ -1,23 +1,29 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import PageSchema from "@/components/PageSchema";
+import { PAGE_DATES, longDate } from "@/lib/pageDates";
+import { shareMeta } from "@/lib/siteMeta";
 
 export const metadata: Metadata = {
-  title: "Terms of Service",
-  description: "Terms of service for Wedding Guest Style — the rules governing use of our website and content.",
+  title: { absolute: "Terms of Service for Using Wedding Guest Style" },
+  description:
+    "Terms of service for Wedding Guest Style: how you may use the site, its free tools and its content, how product links work, and the limits of our advice.",
   alternates: { canonical: "https://weddinggueststyle.com/terms" },
+  ...shareMeta({ title: "Terms of Service for Using Wedding Guest Style", description: "Terms of service for Wedding Guest Style: how you may use the site, its free tools and its content, how product links work, and the limits of our advice.", path: "/terms" }),
 };
 
 export default function TermsPage() {
   return (
     <main className="max-w-3xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
-      <nav className="text-sm text-gray-400 mb-5" aria-label="Breadcrumb">
+      <PageSchema type="WebPage" name="Terms of Service" description="Terms of service for Wedding Guest Style: how you may use the site, its free tools and its content, how product links work, and the limits of our advice." path="/terms" />
+      <nav className="text-sm text-gray-600 mb-5" aria-label="Breadcrumb">
         <Link href="/" className="hover:text-blush-600 transition-colors">Home</Link>
         <span className="mx-2">→</span>
         <span className="text-gray-600">Terms of Service</span>
       </nav>
 
       <h1 className="text-4xl font-bold text-gray-900 mb-3">Terms of Service</h1>
-      <p className="text-sm text-gray-500 mb-8">Last updated: April 15, 2026</p>
+      <p className="text-sm text-gray-500 mb-8">Last updated: {longDate(PAGE_DATES["/terms"])}</p>
 
       <div className="prose prose-gray max-w-none space-y-6 text-gray-700 leading-relaxed">
         <section>
@@ -33,8 +39,8 @@ export default function TermsPage() {
           <h2 className="text-2xl font-semibold text-gray-900 mt-8 mb-3">2. Description of Service</h2>
           <p>
             Wedding Guest Style is a content-and-affiliate website that explains wedding dress codes for women and
-            men and links to wedding guest outfits available through Amazon. We provide dress-code guides, original
-            data analysis and product links to help readers find appropriate attire for weddings they attend as
+            men and links to wedding guest outfits available through Amazon. We provide dress-code guides, free tools,
+            original data analysis and product links to help readers find appropriate attire for weddings they attend as
             guests.
           </p>
         </section>
@@ -72,7 +78,8 @@ export default function TermsPage() {
           </p>
           <p>
             Product images and brand names are the property of their respective owners. Photographs credited to
-            other photographers are used under the licence named in each credit.
+            other photographers are used under the licence named in each credit; most are{" "}
+            <a href="https://creativecommons.org/licenses/" target="_blank" rel="noopener noreferrer" className="text-blush-600 underline underline-offset-2">Creative Commons licences</a>.
           </p>
         </section>
 
@@ -81,7 +88,7 @@ export default function TermsPage() {
           <p>
             Content on this site is for general informational and entertainment purposes only. We do not provide
             legal, medical, financial, or professional advice. Wedding etiquette guidance is based on common social
-            conventions and should be considered alongside cultural, religious, and personal preferences relevant
+            conventions, and the results of our free tools are estimates; both should be considered alongside cultural, religious, and personal preferences relevant
             to the specific wedding you are attending.
           </p>
         </section>

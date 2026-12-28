@@ -78,11 +78,11 @@
   "contentSections": [
     {
       "heading": "Rule one: don't wear white, and know what counts as white",
-      "content": "Every source read for this page agrees on white. Etiquette expert Elaine Swann told TODAY in January 2026: \"Any shades of white, that color is still reserved for the bride. However, white is acceptable when the bride and groom ask you to wear it.\" Bridal stylist Anny Choi gave Vogue the same answer: \"The simple answer is 'no,' unless the invite calls for it,\" and told Vogue the rule also covers cream, ivory and beige.\n\nThe reason is simple. Brides in Western weddings have worn white since Queen Victoria's 1840 wedding made it fashionable, according to Wikipedia's articles on the white wedding and the wedding dress, and a guest in the same color competes with her in every photograph. The rule also applies when both partners are grooms; Vogue notes it is still a color held by the couple.\n\nSo can you wear white to a wedding? Only when invited to. Some couples throw an all-white party or ask for white at a welcome event; in that case Choi advises a solid white rather than a white floral, because a floral is likely what the bride will wear. Everywhere else, the shades to skip are white, ivory, cream, beige, off-white and champagne, together with any outfit where one of those is the dominant color."
+      "content": "Every source read for this page agrees on white. Etiquette expert Elaine Swann told TODAY in January 2026: \"Any shades of white, that color is still reserved for the bride. However, white is acceptable when the bride and groom ask you to wear it.\" Bridal stylist Anny Choi gave Vogue the same answer: \"The simple answer is 'no,' unless the invite calls for it,\" and told Vogue the rule also covers cream, ivory and beige.\n\nThe reason is simple. Brides in Western weddings have worn white since Queen Victoria's 1840 wedding made it fashionable, according to Wikipedia's articles on the white wedding and the wedding dress, and a guest in the same color competes with her in every photograph. The rule also applies when both partners are grooms; Vogue notes it is still a color held by the couple.\n\nSome couples throw an all-white party or ask for white at a welcome event; in that case Choi advises a solid white rather than a white floral, because a floral is likely what the bride will wear. Everywhere else, the shades to skip are white, ivory, cream, beige, off-white and champagne, together with any outfit where one of those is the dominant color. The full rule, with prints, shoes and a photo check for your own dress, is in our guide to whether [you can wear white to a wedding](/can-you-wear-white-to-a-wedding)."
     },
     {
       "heading": "Test the near-whites in daylight before you commit",
-      "content": "The hardest cases are colors that look obviously colored on a hanger and pale under a flash. Choi warns Vogue readers that a pale pink or butter yellow can be \"a tad too close to a cream hue\" in photographs. Stylist Micaela Erlanger gives the workable rule: \"As long as the main color doesn't read as white, you're in the clear.\" Vogue adds a print rule: if the base of the dress is white and the print is another color, avoid it; a colorful dress with white in the print is probably fine.\n\nReal guests struggle with exactly these shades. In our analysis of 10,700 posts on r/Weddingattireapproval (16 April – 21 October 2026), 944 carry the subreddit's \"Is this too white?\" flair. We searched their titles and text for each shade or pattern word. 742 of them (78.6%) use the word white, but 202 (21.4%) never do, because the outfit in question is cream, yellow, a pastel or a print. Cream leads the named shades with 81 posts, then yellow with 70; floral or other prints appear in 145 posts (15.4%), and 24 describe a white background or base.\n\nThe check that settles most of them: photograph the outfit outdoors in daylight and again indoors with the flash on. If either photo looks white or cream, choose something else, or add enough color (a jacket, a wrap, a bold shoe and bag) that the overall impression stops reading as bridal.",
+      "content": "The hardest cases are colors that look obviously colored on a hanger and pale under a flash. Choi warns Vogue readers that a pale pink or butter yellow can be \"a tad too close to a cream hue\" in photographs. Stylist Micaela Erlanger gives the workable rule: \"As long as the main color doesn't read as white, you're in the clear.\" Vogue adds a print rule: if the base of the dress is white and the print is another color, avoid it; a colorful dress with white in the print is probably fine.\n\nReal guests struggle with exactly these shades. In our analysis of 10,700 posts on r/Weddingattireapproval (16 April – 21 October 2026), 944 carry the subreddit's \"Is this too white?\" flair. We searched their titles and text for each shade or pattern word. 742 of them (78.6%) use the word white, but 202 (21.4%) never do, because the outfit in question is cream, yellow, a pastel or a print. Cream leads the named shades with 81 posts, then yellow with 70; a print, a pattern or flowers come up in 189 posts (20%), and 24 describe a white background or base.\n\nThe check that settles most of them: photograph the outfit outdoors in daylight and again indoors with the flash on. You can run either picture through the free [is my dress too white photo check](/can-you-wear-white-to-a-wedding), which reads it in your browser. If either photo looks white or cream, choose something else, or add enough color (a jacket, a wrap, a bold shoe and bag) that the overall impression stops reading as bridal.",
       "visual": {
         "kind": "bars",
         "title": "What \"Is this too white?\" posts are asking about",
@@ -240,14 +240,6 @@
   ],
   "faqs": [
     {
-      "question": "Can you wear white shoes to a wedding?",
-      "answer": "Usually yes, when the rest of the outfit is clearly colored. The rule targets an overall white look; Erlanger's test is whether the main color reads as white. White shoes with a white or cream dress, or white accessories that add up to a mostly white outfit, should be avoided. For men, Emily Post lists sneakers only under casual, so white sneakers belong at casual weddings."
-    },
-    {
-      "question": "Can you wear a white floral dress to a wedding?",
-      "answer": "Not if the background is white. Vogue's rule is that a white base with a colored print should be avoided, while a colorful dress with some white in the print is probably fine. In our Reddit analysis, 145 of the 944 \"Is this too white?\" posts concern floral or other prints, so it is one of the most common gray areas."
-    },
-    {
       "question": "What colors should you not wear to an Indian or Chinese wedding?",
       "answer": "Avoid red, which is a traditional bridal color in both. At a Chinese wedding also avoid white, the traditional mourning color. For Indian weddings, sources disagree on black and white, and wedding colors vary by region and religion, so choose a saturated color that is none of the three, or ask the family."
     }
@@ -272,6 +264,10 @@
     {
       "title": "Champagne wedding guest dresses",
       "slug": "champagne-wedding-guest-dresses"
+    },
+    {
+      "title": "Can You Wear White to a Wedding?",
+      "slug": "can-you-wear-white-to-a-wedding"
     },
     {
       "title": "Floral wedding guest dresses",
@@ -497,15 +493,13 @@
     }
   ],
   "publishDate": "2026-10-29",
+  "modifiedDate": "2026-12-28",
   "brief": {
     "intentGroup": "wedding guest dress colors to avoid",
     "keywords": [
       "wedding guest dress colors to avoid",
       "what colors not to wear to a wedding",
-      "can you wear white to a wedding",
       "colors you can't wear to a wedding",
-      "can you wear white shoes to a wedding",
-      "can you wear a white floral dress to a wedding",
       "what color not to wear to a chinese wedding",
       "what colors not to wear to an indian wedding"
     ],

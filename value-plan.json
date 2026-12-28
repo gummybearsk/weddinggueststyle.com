@@ -14,19 +14,29 @@
       "name": "Dress-code decoder + ladder",
       "type": "tool",
       "job": "black tie attire",
-      "why": "one interactive view of every code with women's and men's lists side by side, sourced to Emily Post; the top results define one code at a time, mostly for one gender"
+      "why": "one interactive view of every code with women's and men's lists side by side, sourced to Emily Post; the top results define one code at a time, mostly for one gender",
+      "serpCheck": "checked the page-1 listings of 7 searches on 2026-12-28: none shows an interactive decoder; closest is The Knot dress-code guide, which is an article"
     },
     {
       "name": "Original data from 10,700 guest questions",
       "type": "data",
       "job": "wedding dress code data (link asset)",
-      "why": "no ranking page publishes measured data on what guests actually ask; Reddit answers one outfit at a time"
+      "why": "no ranking page publishes measured data on what guests actually ask; Reddit answers one outfit at a time",
+      "serpCheck": "checked the page-1 listings of 7 searches on 2026-12-28: none offers counted guest questions; closest is Reddit, which holds the raw threads"
     },
     {
       "name": "Women and men on every guide",
       "type": "coverage",
       "job": "wedding dress code for men",
-      "why": "top results split by gender (retailers for women, menswear brands for men); couples dress for the same invitation"
+      "why": "top results split by gender (retailers for women, menswear brands for men); couples dress for the same invitation",
+      "serpCheck": "checked 2026-12-28: page 1 for semi formal wedding attire splits by gender (Jos. A. Bank men, Lulus women); general guides such as The Knot may cover both, so treat as a table stake"
+    },
+    {
+      "name": "Photo check: is my dress too white?",
+      "type": "tool",
+      "job": "is my dress too white for a wedding",
+      "why": "gives an instant private answer about the visitor's own dress; the ranking pages are forum threads and general rules",
+      "serpCheck": "checked all 8 page-1 results on 2026-12-28: none is a tool; closest is the Vogue article, which gives the rule in text only"
     }
   ],
   "jobs": [
@@ -1199,6 +1209,22 @@
       },
       "answer": "page",
       "page": "wedding-guest-jumpsuit"
+    },
+    {
+      "id": "can you wear white to a wedding",
+      "question": "Can I wear white, cream or a pale print to this wedding, and does my own dress count as white?",
+      "evidence": [
+        "https://www.reddit.com/r/etiquette/comments/12hqbnh/dress_too_white_for_a_wedding/",
+        "https://www.weddingwire.com/wedding-forums/is-this-dress-too-white-for-a-wedding/c3654422f7efd784.html",
+        "https://boards.weddingbee.com/topic/is-there-too-much-white-to-wear-this-as-a-wedding-guest/"
+      ],
+      "demand": {
+        "keyword": "can you wear white to a wedding",
+        "volume": 1300,
+        "source": "Google Keyword Planner, US monthly average, read 2026-12-28; related: wearing white to a wedding 1,000, can you wear cream to a wedding 320, white floral dress 170; the first phrase, is my dress too white, has about 10"
+      },
+      "answer": "tool",
+      "page": "can-you-wear-white-to-a-wedding"
     }
   ],
   "review": {
@@ -1275,7 +1301,8 @@
       "engagement-party-dresses",
       "wedding-guest-jumpsuit",
       "dressy-pant-suits-for-a-wedding",
-      "boho-wedding-guest-dresses"
+      "boho-wedding-guest-dresses",
+      "can-you-wear-white-to-a-wedding"
     ],
     "cut": [
       {
@@ -1622,7 +1649,18 @@
         "cut": [],
         "fixesApplied": 15,
         "note": "Top 3 for every keyword are product grids/roundups; ours answer which outfit fits which dress code, who may wear white, men, with Emily Post lists and an original Reddit count. 15 fixes (2 unsupported claims, 1 citation-needed quote removed, 1 count corrected 9→7, attributions, 3 product rails) applied before scheduling."
+      },
+      {
+        "date": "2026-12-28",
+        "reviewer": "independent value-review agent (not the author), five rounds",
+        "passed": [
+          "can-you-wear-white-to-a-wedding"
+        ],
+        "cut": [],
+        "fixesApplied": 9,
+        "note": "Rounds 1-4 FAIL: the photo check cleared white, beige or champagne in odd light, and some advice and accuracy claims were wrong. Round 5 PASS on 53 new taps in 33 new photos: strong colors 11 of 11 read as colors; 38 of 40 white, cream, beige and tan spots were not cleared, and the 2 misses are one bridal gown behind green-tinted shop glass, now stated on the page. It passes because it answers at once with named sources and lets a guest check their own dress, which no visible result title offers; the top results refused automated reading, so that comparison is partial. The reviewer's one required wording fix was applied after the verdict."
       }
     ]
-  }
+  },
+  "competitorAnalysis": "research/competitor-analysis-wedding-guest-attire-2026-12-28.md"
 }
